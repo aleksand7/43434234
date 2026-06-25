@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Каталог курсов - LearnPro</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <nav class="nav container">
+            <div class="logo">
+                <h2>LearnPro</h2>
+            </div>
+            <ul class="nav-links">
+                <li><a href="dashboard.html">📊 Мой кабинет</a></li>
+                <li><a href="courses.html" class="active">🎓 Все курсы</a></li>
+                <li><a href="#profile">👤 Профиль</a></li>
+                <li><a href="#" class="logout-btn" onclick="logout()">🚪 Выйти</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Courses Page -->
+    <section class="courses-page">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Выберите свой путь в IT</h1>
+                <p>Профессиональные курсы с трудоустройством</p>
+            </div>
+
+            <!-- Фильтры -->
+            <div class="courses-filter">
+                <button class="filter-btn active" onclick="filterCourses('all')">Все курсы</button>
+                <button class="filter-btn" onclick="filterCourses('programming')">Программирование</button>
+                <button class="filter-btn" onclick="filterCourses('design')">Дизайн</button>
+                <button class="filter-btn" onclick="filterCourses('data')">Data Science</button>
+                <button class="filter-btn" onclick="filterCourses('mobile')">Мобильная разработка</button>
+            </div>
+
+            <!-- Каталог курсов -->
+            <div class="course-catalog" id="courseCatalog">
+                <!-- Курсы загружаются через JavaScript -->
+            </div>
+        </div>
+    </section>
+
+<!-- Payment Modal -->
+<div id="paymentModal" class="modal payment-modal">
+    <div class="modal-content compact-payment">
+        <span class="close" onclick="closePaymentModal()">&times;</span>
+        
+        <div class="payment-header">
+            <div class="course-icon-small">💻</div>
+            <div class="payment-course-info">
+                <h3 id="paymentCourseTitle">Мобильная разработка</h3>
+                <div class="payment-price" id="paymentCoursePrice">22 000₽</div>
+            </div>
+        </div>
+
+        <div class="compact-payment-form" style="text-align: center;">
+            <!-- Только карта, без выбора методов оплаты -->
+            
+            <!-- Компактная форма карты -->
+            <div id="cardForm" class="card-form" style="max-width: 400px; margin: 0 auto;">
+                <div class="form-group-compact">
+                    <label>Номер карты</label>
+                    <input type="text" id="cardNumber" placeholder="1234 5678 9012 3456" maxlength="19">
+                </div>
+
+                <div class="form-row-compact">
+                    <div class="form-group-compact">
+                        <label>Срок действия</label>
+                        <input type="text" id="cardExpiry" placeholder="ММ/ГГ" maxlength="5">
+                    </div>
+                    <div class="form-group-compact">
+                        <label>CVC</label>
+                        <input type="text" id="cardCvc" placeholder="123" maxlength="3">
+                    </div>
+                </div>
+
+                <div class="form-group-compact">
+                    <label>Имя владельца</label>
+                    <input type="text" id="cardHolder" placeholder="IVAN IVANOV">
+                </div>
+            </div>
+
+            <!-- Компактная сводка заказа -->
+            <div class="order-summary-compact" style="max-width: 400px; margin: 0 auto 1.5rem;">
+                <div class="order-line-compact">
+                    <span>Курс:</span>
+                    <span id="summaryCourseName">Мобильная разработка</span>
+                </div>
+                <div class="order-line-compact">
+                    <span>Сумма:</span>
+                    <span id="finalAmount">22 000₽</span>
+                </div>
+                <div class="order-total-compact">
+                    <span>Итого:</span>
+                    <span id="totalAmount">22 000₽</span>
+                </div>
+            </div>
+
+            <button class="pay-now-btn-compact" onclick="processPayment()" style="max-width: 400px; margin: 0 auto;">
+                <span class="btn-text">💳 Оплатить</span>
+                <span class="btn-amount" id="paymentAmount">22 000₽</span>
+            </button>
+
+            <div class="payment-security-compact" style="justify-content: center;">
+                <span class="lock-icon">🔒</span>
+                <span>Безопасная оплата</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+    <script src="courses.js"></script>
+</body>
+    <!-- Добавьте этот код перед закрывающим тегом </body> -->
+<!-- Кнопка "Наверх" -->
+<button id="scrollToTop" class="scroll-to-top-btn" title="Наверх">
+    ↑
+</button>
+
+<script>
+// ==================== КНОПКА "НАВЕРХ" ====================
+
+// Создаем кнопку через JavaScript
+function createScrollToTopButton() {
+    const scrollBtn = document.getElementById('scrollToTop');
+    
+    // Показываем/скрываем кнопку при скролле
+    window.addEventListener('scroll', function() {
+        if (window.pageYOffset > 300) {
+            scrollBtn.style.display = 'block';
+            setTimeout(() => scrollBtn.style.opacity = '1', 10);
+        } else {
+            scrollBtn.style.opacity = '0';
+            setTimeout(() => scrollBtn.style.display = 'none', 300);
+        }
+    });
+    
+    // Плавный скролл наверх
+    scrollBtn.addEventListener('click', function() {
+        window.scrollTo({
+            top: 0,
+            behavior: 'smooth'
+        });
+    });
+}
+
+// ==================== ПЕРЕЗАГРУЗКА С СОХРАНЕНИЕМ ПОЗИЦИИ ====================
+
+// Сохраняем позицию скролла перед перезагрузкой
+function saveScrollPosition() {
+    sessionStorage.setItem('scrollPosition', window.pageYOffset);
+    sessionStorage.setItem('currentPage', window.location.pathname);
+}
+
+// Восстанавливаем позицию скролла после перезагрузки
+function restoreScrollPosition() {
+    const savedPosition = sessionStorage.getItem('scrollPosition');
+    const savedPage = sessionStorage.getItem('currentPage');
+    
+    if (savedPosition && savedPage === window.location.pathname) {
+        window.scrollTo(0, parseInt(savedPosition));
+        // Очищаем сохраненную позицию после восстановления
+        sessionStorage.removeItem('scrollPosition');
+        sessionStorage.removeItem('currentPage');
+    }
+}
+
+// Обработчик для логотипа
+function setupLogoReload() {
+    const logos = document.querySelectorAll('.logo h2, .logo');
+    
+    logos.forEach(logo => {
+        logo.style.cursor = 'pointer';
+        logo.addEventListener('click', function(e) {
+            e.preventDefault();
+            saveScrollPosition();
+            window.location.reload();
+        });
+    });
+}
+
+// ==================== ИНИЦИАЛИЗАЦИЯ ====================
+
+document.addEventListener('DOMContentLoaded', function() {
+    createScrollToTopButton();
+    setupLogoReload();
+    restoreScrollPosition();
+    
+    // Сохраняем позицию при клике на внутренние ссылки
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+            saveScrollPosition();
+        });
+    });
+});
+
+// Сохраняем позицию перед перезагрузкой страницы
+window.addEventListener('beforeunload', saveScrollPosition);
+</script>
+
+<style>
+/* Стили для кнопки "Наверх" */
+.scroll-to-top-btn {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 50px;
+    height: 50px;
+    background: var(--gradient);
+    color: white;
+    border: none;
+    border-radius: 50%;
+    font-size: 1.5rem;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: var(--shadow-lg);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    opacity: 0;
+    display: none;
+    z-index: 1000;
+}
+
+.scroll-to-top-btn:hover {
+    transform: translateY(-5px) scale(1.1);
+    box-shadow: var(--shadow-xl);
+}
+
+.scroll-to-top-btn:active {
+    transform: translateY(-2px) scale(1.05);
+}
+
+/* Анимация появления */
+.scroll-to-top-btn.show {
+    opacity: 1;
+    display: block;
+}
+
+/* Адаптивность для мобильных */
+@media (max-width: 768px) {
+    .scroll-to-top-btn {
+        bottom: 20px;
+        right: 20px;
+        width: 45px;
+        height: 45px;
+        font-size: 1.3rem;
+    }
+}
+
+/* Дополнительные стили для логотипа */
+.logo h2 {
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.logo h2:hover {
+    transform: scale(1.05);
+}
+
+.logo h2:active {
+    transform: scale(0.95);
+}
+</style>
+</html>
+

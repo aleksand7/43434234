@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LearnPro - Онлайн курсы программирования</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <nav class="nav container">
+            <div class="logo">
+                <h2>LearnPro</h2>
+            </div>
+            
+            <ul class="nav-links">
+                <li><a href="#courses">🎯 Курсы</a></li>
+                <li><a href="#about">🌟 О нас</a></li>
+                <li><a href="#" class="login-btn" onclick="showLoginModal()">🔐 Войти</a></li>
+                <li><a href="admin.html">👨‍💼 Админка</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Стань востребованным IT-специалистом</h1>
+                <p>Практические курсы с трудоустройством. Начни карьеру в IT с нуля.</p>
+                <button class="cta-btn" onclick="showRegisterModal()">Начать обучение</button>
+            </div>
+        </div>
+    </section>
+
+   <!-- Courses Section -->
+<section id="courses" class="courses">
+    <div class="container">
+        <h2 class="section-title">Популярные курсы</h2>
+        
+        <!-- Декоративные элементы -->
+        <div class="course-decoration"></div>
+        <div class="course-decoration"></div>
+        
+        <div class="courses-grid">
+            <div class="course-card">
+                <div class="course-badge">🔥 Популярный</div>
+                <div class="course-icon">💻</div>
+                <h3>Fullstack-разработка</h3>
+                <p>JavaScript, React, Node.js, MongoDB</p>
+                <ul class="course-features">
+                    <li>⏱️ 6 месяцев</li>
+                    <li>📚 120 уроков</li>
+                    <li>👨‍🏫 Поддержка куратора</li>
+                    <li>🎓 Сертификат</li>
+                    <li>💼 Помощь с трудоустройством</li>
+                    <li>🔄 Пожизненный доступ</li>
+                </ul>
+                <div class="price">25 000₽</div>
+                <button class="course-btn" onclick="showRegisterModal()">Выбрать курс</button>
+            </div>
+
+            <div class="course-card">
+                <div class="course-icon">📱</div>
+                <h3>Мобильная разработка</h3>
+                <p>React Native, iOS & Android</p>
+                <ul class="course-features">
+                    <li>⏱️ 5 месяцев</li>
+                    <li>📚 100 уроков</li>
+                    <li>👨‍🏫 Поддержка куратора</li>
+                    <li>🎓 Сертификат</li>
+                    <li>📱 4 реальных приложения</li>
+                    <li>🚀 Публикация в сторах</li>
+                </ul>
+                <div class="price">22 000₽</div>
+                <button class="course-btn" onclick="showRegisterModal()">Выбрать курс</button>
+            </div>
+
+            <div class="course-card">
+                <div class="course-badge">🎨 Творческий</div>
+                <div class="course-icon">🎨</div>
+                <h3>UI/UX Дизайн</h3>
+                <p>Figma, Adobe XD, Прототипирование</p>
+                <ul class="course-features">
+                    <li>⏱️ 4 месяца</li>
+                    <li>📚 80 уроков</li>
+                    <li>👨‍🏫 Поддержка куратора</li>
+                    <li>🎓 Сертификат</li>
+                    <li>🎨 5 кейсов в портфолио</li>
+                    <li>💼 Карьерная консультация</li>
+                </ul>
+                <div class="price">18 000₽</div>
+                <button class="course-btn" onclick="showRegisterModal()">Выбрать курс</button>
+            </div>
+        </div>
+    </div>
+</section>
+    
+    <!-- Features Section -->
+    <section id="about" class="about">
+        <div class="container">
+            <h2 class="section-title">Почему выбирают нас?</h2>
+            
+            <div class="features-grid">
+                <div class="feature">
+                    <div class="feature-icon-wrapper">
+                        <div class="feature-icon">👨‍🏫</div>
+                    </div>
+                    <h3>Преподаватели-практики</h3>
+                    <p>Наши преподаватели работают в ведущих IT-компаниях и делятся реальным опытом из индустрии</p>
+                </div>
+                
+                <div class="feature">
+                    <div class="feature-icon-wrapper">
+                        <div class="feature-icon">💼</div>
+                    </div>
+                    <h3>Трудоустройство</h3>
+                    <p>Помогаем с составлением резюме, подготовкой к собеседованиям и трудоустройством в партнерские компании</p>
+                </div>
+                
+                <div class="feature">
+                    <div class="feature-icon-wrapper">
+                        <div class="feature-icon">🔄</div>
+                    </div>
+                    <h3>Практика</h3>
+                    <p>80% времени уделяем практическим заданиям и реальным проектам для портфолио</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Registration Modal -->
+    <div id="registerModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeRegisterModal()">&times;</span>
+            <h2>Регистрация</h2>
+            <p>Создайте аккаунт для доступа ко всем курсам</p>
+            
+            <form id="registerForm" class="auth-form">
+                <div class="form-group">
+                    <input type="text" id="firstName" placeholder="Имя" required>
+                </div>
+                <div class="form-group">
+                    <input type="text" id="lastName" placeholder="Фамилия" required>
+                </div>
+                <div class="form-group">
+                    <input type="email" id="email" placeholder="Email" required>
+                </div>
+                <button type="submit" class="submit-btn">Создать аккаунт</button>
+            </form>
+
+            <div class="auth-footer">
+                <p>Уже есть аккаунт? <a href="#" onclick="showLoginModal(); closeRegisterModal()">Войти</a></p>
+            </div>
+            <div id="registerStatus" class="status-message"></div>
+        </div>
+    </div>
+
+    <!-- Login Modal -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeLoginModal()">&times;</span>
+            <h2>Вход в кабинет</h2>
+            
+            <form id="loginForm" class="auth-form">
+                <div class="form-group">
+                    <input type="text" id="loginEmail" placeholder="Email" required>
+                </div>
+                <div class="form-group">
+                    <input type="password" id="loginPassword" placeholder="Пароль" required>
+                </div>
+                <button type="submit" class="submit-btn">Войти</button>
+            </form>
+            
+            <div id="loginStatus" class="status-message"></div>
+            
+            <div class="auth-footer">
+                <p>Нет аккаунта? <a href="#" onclick="showRegisterModal(); closeLoginModal()">Зарегистрироваться</a></p>
+                <p><a href="reset-password.html">Забыли пароль?</a></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Credentials Modal -->
+    <div id="credentialsModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeCredentialsModal()">&times;</span>
+            <h2>✅ Аккаунт создан!</h2>
+            
+            <div id="credentialsStatus" class="status-message status-success">
+                ✅ Аккаунт успешно создан! Сохраните данные ниже.
+            </div>
+            
+            <div class="credentials-info">
+                <div class="credential-item">
+                    <label>Логин:</label>
+                    <span id="displayLogin">-</span>
+                </div>
+                <div class="credential-item">
+                    <label>Пароль:</label>
+                    <span id="displayPassword">-</span>
+                </div>
+                <div class="credential-item">
+                    <label>Email:</label>
+                    <span id="displayEmail">-</span>
+                </div>
+            </div>
+            
+            <div class="credentials-warning">
+                <p>⚠️ Сохраните эти данные! Они потребуются для входа.</p>
+            </div>
+            
+            <button class="submit-btn" onclick="closeCredentialsModal(); showLoginModal();">
+                Войти в кабинет
+            </button>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>LearnPro</h3>
+                    <p>Ваш путь к IT-профессии</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Поддержка</h4>
+                    <p>📧 support@learnpro.ru</p>
+                    <p>📞 +7 (999) 123-45-67</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 LearnPro. Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+    <!-- Добавьте этот код перед закрывающим тегом </body> -->
+<!-- Кнопка "Наверх" -->
+<button id="scrollToTop" class="scroll-to-top-btn" title="Наверх">
+    ↑
+</button>
+
+<script>
+// ==================== КНОПКА "НАВЕРХ" ====================
+
+// Создаем кнопку через JavaScript
+function createScrollToTopButton() {
+    const scrollBtn = document.getElementById('scrollToTop');
+    
+    // Показываем/скрываем кнопку при скролле
+    window.addEventListener('scroll', function() {
+        if (window.pageYOffset > 300) {
+            scrollBtn.style.display = 'block';
+            setTimeout(() => scrollBtn.style.opacity = '1', 10);
+        } else {
+            scrollBtn.style.opacity = '0';
+            setTimeout(() => scrollBtn.style.display = 'none', 300);
+        }
+    });
+    
+    // Плавный скролл наверх
+    scrollBtn.addEventListener('click', function() {
+        window.scrollTo({
+            top: 0,
+            behavior: 'smooth'
+        });
+    });
+}
+
+// ==================== ПЕРЕЗАГРУЗКА С СОХРАНЕНИЕМ ПОЗИЦИИ ====================
+
+// Сохраняем позицию скролла перед перезагрузкой
+function saveScrollPosition() {
+    sessionStorage.setItem('scrollPosition', window.pageYOffset);
+    sessionStorage.setItem('currentPage', window.location.pathname);
+}
+
+// Восстанавливаем позицию скролла после перезагрузки
+function restoreScrollPosition() {
+    const savedPosition = sessionStorage.getItem('scrollPosition');
+    const savedPage = sessionStorage.getItem('currentPage');
+    
+    if (savedPosition && savedPage === window.location.pathname) {
+        window.scrollTo(0, parseInt(savedPosition));
+        // Очищаем сохраненную позицию после восстановления
+        sessionStorage.removeItem('scrollPosition');
+        sessionStorage.removeItem('currentPage');
+    }
+}
+
+// Обработчик для логотипа
+function setupLogoReload() {
+    const logos = document.querySelectorAll('.logo h2, .logo');
+    
+    logos.forEach(logo => {
+        logo.style.cursor = 'pointer';
+        logo.addEventListener('click', function(e) {
+            e.preventDefault();
+            saveScrollPosition();
+            window.location.reload();
+        });
+    });
+}
+
+// ==================== ИНИЦИАЛИЗАЦИЯ ====================
+
+document.addEventListener('DOMContentLoaded', function() {
+    createScrollToTopButton();
+    setupLogoReload();
+    restoreScrollPosition();
+    
+    // Сохраняем позицию при клике на внутренние ссылки
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+            saveScrollPosition();
+        });
+    });
+});
+
+// Сохраняем позицию перед перезагрузкой страницы
+window.addEventListener('beforeunload', saveScrollPosition);
+</script>
+
+<style>
+/* Стили для кнопки "Наверх" */
+.scroll-to-top-btn {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 50px;
+    height: 50px;
+    background: var(--gradient);
+    color: white;
+    border: none;
+    border-radius: 50%;
+    font-size: 1.5rem;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: var(--shadow-lg);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    opacity: 0;
+    display: none;
+    z-index: 1000;
+}
+
+.scroll-to-top-btn:hover {
+    transform: translateY(-5px) scale(1.1);
+    box-shadow: var(--shadow-xl);
+}
+
+.scroll-to-top-btn:active {
+    transform: translateY(-2px) scale(1.05);
+}
+
+/* Анимация появления */
+.scroll-to-top-btn.show {
+    opacity: 1;
+    display: block;
+}
+
+/* Адаптивность для мобильных */
+@media (max-width: 768px) {
+    .scroll-to-top-btn {
+        bottom: 20px;
+        right: 20px;
+        width: 45px;
+        height: 45px;
+        font-size: 1.3rem;
+    }
+}
+
+/* Дополнительные стили для логотипа */
+.logo h2 {
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.logo h2:hover {
+    transform: scale(1.05);
+}
+
+.logo h2:active {
+    transform: scale(0.95);
+}
+</style>
+</html>
+
+
+
